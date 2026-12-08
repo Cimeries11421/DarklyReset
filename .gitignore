@@ -1,0 +1,2 @@
+# Cookies de session : contiennent un JWT, ne jamais committer
+cookies.txt
