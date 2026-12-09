@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
-APP="http://192.168.56.101:4942"
+#APP="http://192.168.56.101:4942"
+APP="http://localhost:4942"
+EMAIL="benjamin@student.42.tech"
 
 # --- Controle des arguments : email (1) + nouveau mot de passe (2) attendus
-if [ "$#" -ne 2 ]; then
-    echo "usage: bash script.sh <email> <nouveau_mot_de_passe>" >&2
+if [ "$#" -ne 1 ]; then
+    echo "usage: bash script.sh <nouveau_mot_de_passe>" >&2
     exit 1
 fi
 
-EMAIL="$1"
-NEW_PASSWORD="$2"
+NEW_PASSWORD="$1"
 
 # --- Faille "token previsible" : le token de reset vaut md5(email). On le FORGE
 #     nous-memes, sans rien demander au serveur.

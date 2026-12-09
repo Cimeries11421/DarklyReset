@@ -1,1 +1,0 @@
-Le profil de wil affiche une note censee etre privee contenant le flag.

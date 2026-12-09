@@ -44,3 +44,11 @@ arbitraires sur un domaine de confiance.
 - Renommer les fichiers, les stocker **hors de la racine web**, les servir sans
   exécution (`Content-Disposition: attachment`).
 - Limiter la taille, re-encoder les images côté serveur.
+
+## Failles et flag
+Faille — Upload de fichier non restreint (Insecure Design / unrestricted file upload)
+  Le formulaire d'avatar accepte n'importe quel fichier : ni l'extension ni le type
+  réel (magic bytes) ne sont vérifiés. On peut donc déposer un script shell (ou tout
+  autre fichier) à la place d'une image, et il est stocké puis servi par le site.
+
+Flag : FLAG{unr3str1ct3d_upl0ad_g0_brrr}
