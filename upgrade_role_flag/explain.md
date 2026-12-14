@@ -54,4 +54,11 @@ Faille 2 — Exposition d'un endpoint interne (Security Misconfiguration)
   révèle les champs modifiables de l'utilisateur et les rôles valides, c'est-à-dire
   la carte qui permet d'exploiter la faille 1.
 
+Faille 3 — Commentaires sensibles laissés dans le HTML (Information Disclosure) (compte 1x, aussi dans sub_profile)
+  Le code source de /staff contient des commentaires HTML laissés par les devs,
+  lisibles par tout le monde (Ctrl+U). Ils donnent l'adresse de l'API interne
+  (/api/docs-internal) et indiquent que PATCH /api/profile accepte un champ `role`.
+  C'est grâce à ces commentaires qu'on trouve le chemin de l'API et les requêtes à
+  faire pour l'exploit.
+
 Flag : FLAG{just_p4tch_y0ur_0wn_r0l3_lol}
