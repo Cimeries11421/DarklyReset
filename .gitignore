@@ -1,2 +1,7 @@
-# Cookies de session : contiennent un JWT, ne jamais committer
+# Fichiers generes au runtime par les exploit.sh (ne pas committer)
 cookies.txt
+auth.json
+response.json
+reponse.json
+reponse.html
+*.cookies
