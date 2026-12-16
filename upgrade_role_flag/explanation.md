@@ -34,9 +34,9 @@ de student à cadet tout seul, sans aucune autorisation.
 
 ## Remédiation
 - Ne jamais laisser le champ `role` modifiable par l'utilisateur (liste blanche des
-  champs autorisés côté serveur).
+  champs autorisés côté serveur = une courte liste de champs prédéfinis).
 - Vérifier les droits côté serveur, pas se fier à ce que le client envoie.
-- Ne pas exposer `/api/docs-internal` sans contrôle d'accès.
+- Ne pas exposer `/api/docs-internal` sans contrôle d'accès (si ce n'est pas un staff → 403 Forbidden).
 
 ## Attention
 Une fois en cadet, le reset de mot de passe ne marche plus sur le compte
