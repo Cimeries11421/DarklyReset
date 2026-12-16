@@ -5,3 +5,7 @@ response.json
 reponse.json
 reponse.html
 *.cookies
+
+# Fichiers d echange Vim
+*.swp
+*.swo
