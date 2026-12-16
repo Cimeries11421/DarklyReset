@@ -23,7 +23,7 @@ Template literal (backticks) pour éviter tout conflit de quotes dans l'attribut
 
     <img src=x onerror="new Image().src=`/api/collect?c=`+encodeURIComponent(document.cookie)">
 
-On le poste connecté (benjamin / azerty). Dès que le bot ouvre le thread, son
+On le poste connecté (benjamin / mdp). Dès que le bot ouvre le thread, son
 navigateur exécute le `onerror` et appelle `/api/collect` avec SON cookie.
 
 ## 5. Le flag
