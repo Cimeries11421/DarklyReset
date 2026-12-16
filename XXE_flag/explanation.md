@@ -63,8 +63,8 @@ Le contenu de `/internal/config` est dans la réponse a la requete. On le lit da
 - le login + mot de passe admin **PocketBase** : `admin@42network.local` / `Darkly42Admin!`
 
 ## Impact
-Lecture de fichiers/endpoints internes du serveur (SSRF) : ici, fuite du secret JWT et des
-identifiants admin PocketBase → accès total à la base de données.
+Lecture de fichiers/endpoints internes du serveur (SSRF) : ici, fuite des identifiants
+admin PocketBase → accès total à la base de données.
 
 ## Remédiation
 - Utiliser un parser durci (`defusedxml`) ou **désactiver les entités externes / le DOCTYPE**.
