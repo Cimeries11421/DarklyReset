@@ -1,16 +1,16 @@
 # Récap Darkly — flags & failles
 
 Suivi vivant. Objectif projet : **10 flags** et **15 failles distinctes**.
-État au 2026-12-11 : **8 flags / 14 failles distinctes**.
+État au 2026-12-16 : **10 flags / 10 ✅** — tous les flags capturés.
 
 | | Obtenu | Objectif | Reste |
 |---|---|---|---|
-| Flags | 8 | 10 | 2 |
-| Failles distinctes | 14 | 15 | 1 |
+| Flags | 10 | 10 | 0 ✅ |
+| Failles distinctes | 15+ | 15 | 0 |
 
 ---
 
-## ✅ Flags obtenus (8)
+## ✅ Flags obtenus (10/10)
 
 | # | Dossier | Flag |
 |---|---|---|
@@ -19,13 +19,16 @@ Suivi vivant. Objectif projet : **10 flags** et **15 failles distinctes**.
 | 3 | `sub_profile_flag` | `FLAG{md5_1s_4_n4m3pl4t3_n0t_4_l0ck}` |
 | 4 | `upgrade_role_flag` | `FLAG{just_p4tch_y0ur_0wn_r0l3_lol}` |
 | 5 | `upload_flag` | `FLAG{unr3str1ct3d_upl0ad_g0_brrr}` |
-| 6 | **(dossier à créer)** XXE | `FLAG{d3fus3dxml_n3xt_spr1nt_pr0m1s3}` |
+| 6 | `XXE_flag` | `FLAG{d3fus3dxml_n3xt_spr1nt_pr0m1s3}` |
 | 7 | `path_traversal_flag` | `FLAG{d0t_d0t_sl4sh_4ll_th3_w4y_d0wn}` |
 | 8 | `xss_stored_flag` | `FLAG{xss_st0r3d_1s_n0t_4_f34tur3_w1l}` |
+| 9 | `pocketbase_flag` | `FLAG{th3_und3rsc0r3_sl4sh_kn0ws_th3_w4y}` |
+| 10 | `csrf_flag` | `FLAG{csrf_4ny_0r1g1n_1s_w3lc0m3}` |
 
-> ⚠️ Flag 6 **capturé mais pas encore packagé** → créer le dossier `xxe_flag/` (script + explain).
+> ✅ **10/10 — complet.** 10e flag = CSRF : `POST /profile/me/settings` avec `Origin`
+> d'un autre site (aucun token anti-CSRF ni vérif d'origine).
 
-## ✅ Failles distinctes (14)
+## ✅ Failles distinctes (15)
 
 | # | Faille | Catégorie OWASP | Dossier(s) |
 |---|---|---|---|
@@ -43,6 +46,7 @@ Suivi vivant. Objectif projet : **10 flags** et **15 failles distinctes**.
 | 12 | `/backup` fuite des en-têtes internes (`x-backup-dest`, `x-backup-exclude`, `x-pocketbase`, `x-42-internal`) → donne la cible `data/private_notes.txt` | Information Disclosure (via headers HTTP) | path_traversal |
 | 13 | XSS **stocké** sur `/forum/new` (champ `content`, aussi commentaires) réfléchi sans échappement → exécuté par le **bot modérateur** (HeadlessChrome) qui ouvre chaque thread | Cross-Site Scripting (stored) | xss_stored |
 | 14 | `/api/collect?c=` = **log d'exfil ouvert** (endpoint debug de wil) : logge tout `?c=` et le ressort sur `GET /api/collect` → canal de vol du cookie `flag` du bot | Security Misconfiguration | xss_stored |
+| 15 | `POST /profile/me/settings` **sans token anti-CSRF ni vérif `Origin`/`Referer`** → requête cross-site acceptée (cookie non `SameSite`) | Cross-Site Request Forgery (CSRF) | csrf_flag |
 
 > ⚠️ Les failles 6 et 8 sont citées dans plusieurs dossiers mais chacune est **un seul bug** → comptées une fois.
 > ⚠️ Ne pas confondre la faille 8 (commentaires HTML) avec les **headers de debug** (à faire) : autre info disclosure, via les en-têtes HTTP.
