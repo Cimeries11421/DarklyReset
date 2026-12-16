@@ -1,11 +1,6 @@
 # Cheminement — CSRF (une requête d'écriture venue d'un autre site)
 
-## 1. Repérer une action d'écriture non protégée
-Dans mes notes, `POST /profile/me/settings` (modifie first_name / last_name /
-campus) était marqué « POST, pas de CSRF ». C'est une action d'écriture sans
-protection apparente : bonne cible pour une CSRF.
-
-## 2. Se connecter normalement
+## 1. Se connecter normalement
 Pas besoin de forger quoi que ce soit : on se connecte avec un compte quelconque
 (ici benjamin) pour récupérer le cookie de session dans `cookies.txt`.
 
@@ -14,7 +9,7 @@ Pas besoin de forger quoi que ce soit : on se connecte avec un compte quelconque
 
 N'importe quel compte connecté convient : la faille ne dépend pas du rôle.
 
-## 3. Rejouer la requête depuis une autre origine
+## 2. Rejouer la requête depuis une autre origine
 On renvoie le POST avec notre cookie, mais en déclarant une origine étrangère
 (`Origin: http://evil.com`) — exactement ce que ferait une page piège hébergée
 sur un autre site. Le serveur ne vérifie pas d'où vient la requête et l'exécute.
