@@ -9,3 +9,6 @@ reponse.html
 # Fichiers d echange Vim
 *.swp
 *.swo
+
+# Dossier de travail (sujet + cours) : hors rendu git
+utils/
