@@ -34,9 +34,9 @@ de student à cadet tout seul, sans aucune autorisation.
 
 ## Remédiation
 - Ne jamais laisser le champ `role` modifiable par l'utilisateur (liste blanche des
-  champs autorisés côté serveur).
+  champs autorisés côté serveur = une courte liste de champs prédéfinis).
 - Vérifier les droits côté serveur, pas se fier à ce que le client envoie.
-- Ne pas exposer `/api/docs-internal` sans contrôle d'accès.
+- Ne pas exposer `/api/docs-internal` sans contrôle d'accès (si ce n'est pas un staff → 403 Forbidden).
 
 ## Attention
 Une fois en cadet, le reset de mot de passe ne marche plus sur le compte
@@ -53,5 +53,12 @@ Faille 2 — Exposition d'un endpoint interne (Security Misconfiguration)
   La doc interne de l'API, /api/docs-internal, est accessible sans être staff. Elle
   révèle les champs modifiables de l'utilisateur et les rôles valides, c'est-à-dire
   la carte qui permet d'exploiter la faille 1.
+
+Faille 3 — Commentaires sensibles laissés dans le HTML (Information Disclosure) (compte 1x, aussi dans sub_profile)
+  Le code source de /staff contient des commentaires HTML laissés par les devs,
+  lisibles par tout le monde (Ctrl+U). Ils donnent l'adresse de l'API interne
+  (/api/docs-internal) et indiquent que PATCH /api/profile accepte un champ `role`.
+  C'est grâce à ces commentaires qu'on trouve le chemin de l'API et les requêtes à
+  faire pour l'exploit.
 
 Flag : FLAG{just_p4tch_y0ur_0wn_r0l3_lol}

