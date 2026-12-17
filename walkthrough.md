@@ -1,8 +1,8 @@
 # Darkly v2 — Walkthrough de l'audit
 
-Ce document raconte **comment on a audité Darkly v2**, dans l'ordre où on a avancé :
+L'ordre où on a avancé :
 ce qu'on a remarqué, ce que ça nous a poussés à essayer, et **comment une faille en a
-débloqué une autre** jusqu'aux 10 flags. C'est le fil de l'audit ; le détail technique
+débloqué une autre** jusqu'aux 10 flags. Le détail technique
 de chaque exploitation (script + remédiation) est dans le `explanation.md` du dossier
 indiqué, et chaque `exploit.sh` reproduit la prise du flag.
 
@@ -16,10 +16,10 @@ défaut, on forge un cookie de session (voir plus bas, `jwt_forge`).
 
 Premier réflexe sur chaque page : **afficher le code source** (`Ctrl+U`). Et là, le
 site parle tout seul. Les développeurs ont laissé des **commentaires HTML** et des
-**deploy logs** qui en disent beaucoup trop :
+qui en disent beaucoup trop :
 
 - un commentaire pointe `/api/docs-internal`, « encore accessible sans être staff » ;
-- un deploy log annonce *« jwt secret was "42", wil changed it to "42network" »* ;
+- un autre annonce *« jwt secret was "42", wil changed it to "42network" »* ;
 - un autre : *« quick fix on file upload (removed the whitelist entirely) »* ;
 - sur `/staff`, un encadré « Platform status » affiche *« XML parser: stdlib ET (unsafe) »*.
 
