@@ -1,22 +1,15 @@
-# Darkly v2 — Walkthrough de l'audit
+# Darkly v2 — Walkthrough
 
 L'ordre où on a avancé :
 ce qu'on a remarqué, ce que ça nous a poussés à essayer, et **comment une faille en a
 débloqué une autre** jusqu'aux 10 flags. Le détail technique
-de chaque exploitation (script + remédiation) est dans le `explanation.md` du dossier
+de chaque exploitation est dans le `explanation.md` du dossier
 indiqué, et chaque `exploit.sh` reproduit la prise du flag.
-
-Cible : application web (FastAPI + PocketBase) servie sur le port **4942** (PocketBase
-sur **8090**), dans une VM. Connexion avec le compte `benjamin@student.42.tech` ; à
-défaut, on forge un cookie de session (voir plus bas, `jwt_forge`).
-
----
 
 ## Point de départ : lire ce que le site laisse traîner
 
 Premier réflexe sur chaque page : **afficher le code source** (`Ctrl+U`). Et là, le
-site parle tout seul. Les développeurs ont laissé des **commentaires HTML** et des
-qui en disent beaucoup trop :
+site parle tout seul. Les développeurs ont laissé des **commentaires HTML** qui en disent beaucoup trop :
 
 - un commentaire pointe `/api/docs-internal`, « encore accessible sans être staff » ;
 - un autre annonce *« jwt secret was "42", wil changed it to "42network" »* ;
@@ -48,7 +41,7 @@ affiche le flag.
 
 **On lit les notes d'un autre.** Toujours dans la doc interne, la route
 `GET /api/grades?student={id}` renvoie un champ `flag`. On récupère l'identifiant
-(`sub`) d'un autre étudiant sur sa page de profil, on met **son** id à la place du
+(`sub`) d'un autre étudiant sur sa page de profil, on met son id (le sub) à la place du
 nôtre, et on lit ses notes privées.
 → `FLAG{md5_1s_4_n4m3pl4t3_n0t_4_l0ck}` — détail dans `sub_profile_flag/`.
 
